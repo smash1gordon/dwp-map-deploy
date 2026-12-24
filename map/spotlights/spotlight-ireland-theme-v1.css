@@ -53,3 +53,7 @@ main .video-callout { padding: .85rem 1rem; }
 main .context a { color: #12556a; }
 main img { max-width: 100%; }
 @media(max-width:640px) { body > main,body > main.frame {padding-top:1.55rem} }
+
+/* In a film box the picture, title and credit are one link. Underline only the title, so it reads as one. */
+main .video-link { text-decoration: none; }
+main .video-link strong { text-decoration: underline; text-underline-offset: .18em; }

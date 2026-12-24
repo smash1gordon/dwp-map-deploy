@@ -1,0 +1,91 @@
+/* One click on a film box plays the film, from the point we choose.
+   In a narrow box (a map card, a phone) it opens large over the page; in a wide box it plays right there.
+   Mark the box's link with data-film="YOUTUBE_ID" and, if needed, data-start="SECONDS".
+   For a film with our own English captions, use data-watch="/map/spotlights/watch-NAME.html" instead.
+   Without this script, or if a film can't be played here, the link still opens on YouTube. */
+(function(){
+if(window.dwpFilmPlayer)return;window.dwpFilmPlayer=true;
+var ROOM=480,open=[],lastTab=0;
+function post(f,m){if(f.contentWindow)f.contentWindow.postMessage(m,'*')}
+function say(f,func,args){
+ if(f.dataset.watch){if(func==='pauseVideo'&&f.contentWindow)f.contentWindow.postMessage('dwp-pause',location.origin)}
+ else post(f,JSON.stringify({event:'command',func:func,args:args||[],id:f.id,channel:'widget'}));
+}
+function el(tag,css,text){var n=document.createElement(tag);if(css)n.style.cssText=css;if(text)n.textContent=text;return n}
+/* YouTube takes signed-in viewers back to where they last stopped, sometimes a moment after the film begins.
+   This says when to go back to our start. It leaves alone anyone who has clicked in the film, and stops once the film has settled. */
+function startGuard(start){
+ var last=null,at=0,played=0,fixes=0,quiet=0;
+ return function(t,touched){
+  var n=Date.now();if(n<quiet||fixes>3||played>20||(!t&&start))return false;
+  var gap=last===null?0:(n-at)/1000,jump=t>(last===null?start:last)+gap*2+5||t<start-2;
+  if(jump&&(!touched||played<3)){fixes++;last=null;played=0;quiet=n+700;return true}
+  if(last!==null&&t>last)played+=Math.min(t-last,1);
+  last=t;at=n;return false;
+ };
+}
+function makeFilm(a){
+ var id=a.dataset.film,watch=a.dataset.watch,start=Math.max(0,parseInt(a.dataset.start||'0',10)),f=el('iframe','display:block;width:100%;border:0;background:#000;border-radius:4px'),out=el('a'),guard=startGuard(start),playing=true,touched=false,seen=null;
+ f.id='dwp-film-'+Date.now();f.title=(a.querySelector('strong')||a).textContent.replace('↗','').trim();
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ out.target='_blank';out.rel='noopener noreferrer';
+ if(watch){f.dataset.watch='1';f.style.height='60vh';f.style.background='#0d1614';f.src=watch+'?v=121#play';out.href=watch;out.textContent='Full page, with everything they say in English ↗'}
+ else{f.style.aspectRatio='16/9';f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start='+start+'&origin='+encodeURIComponent(location.origin);
+  out.href='https://www.youtube.com/watch?v='+id+(start?'&t='+start+'s':'');out.textContent='Open on YouTube ↗';
+  f.addEventListener('load',function(){post(f,JSON.stringify({event:'listening',id:f.id,channel:'widget'}));say(f,'addEventListener',['onError'])})}
+ function hold(){ // look again a moment after each correction, in case the film jumped once more
+  if(playing&&seen!==null&&guard(seen,touched)){seen=null;say(f,'seekTo',[start,true]);setTimeout(hold,800)}
+ }
+ function hear(e){
+  if(!f.isConnected){window.removeEventListener('message',hear);return}
+  if(e.source!==f.contentWindow)return;
+  if(watch){if(e.origin===location.origin&&e.data&&e.data.dwpFilmHeight)f.style.height=Math.ceil(e.data.dwpFilmHeight)+'px';return}
+  if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;
+  var m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.event==='onError'){f.remove();out.textContent='This film can’t play here. Watch it on YouTube ↗';out.focus();return}
+  var i=m.info;
+  if(!i)return;
+  if(typeof i.playerState==='number')playing=[0,2,5].indexOf(i.playerState)<0;
+  if(typeof i.currentTime==='number'){seen=i.currentTime;hold()}
+ }
+ window.addEventListener('message',hear);
+ window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===f)touched=true})});
+ return {frame:f,out:out};
+}
+function large(a){
+ var film=makeFilm(a),watch=!!a.dataset.watch,d=el('dialog'),bar=el('div','display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .5rem'),name=el('strong','font:700 1rem/1.3 system-ui,sans-serif;color:#fff',film.frame.title),x=el('button','flex:none;font:700 1rem/1 system-ui,sans-serif;padding:.7rem 1rem;min-height:44px;border:2px solid #fff;border-radius:.4rem;background:#fff;color:#192925;cursor:pointer','✕ Close'),foot=el('p','margin:.6rem 0 0;font:1rem/1.4 system-ui,sans-serif'),page=document.documentElement,old=page.style.overflow;
+ d.className='dwp-film-large';d.tabIndex=-1;d.setAttribute('aria-label',film.frame.title);
+ // As large as fits with the title, the captions and the link still in view.
+ d.style.cssText='box-sizing:border-box;margin:auto;padding:.75rem;border:0;border-radius:.6rem;background:#192925;color:#fff;outline:0;max-width:none;max-height:none;overflow:auto;width:min(calc(100vw - 1rem),1180px,max(320px,calc((100vh - '+(watch?'19rem':'9rem')+')*16/9)))';
+ var st=el('style','','.dwp-film-large::backdrop{background:rgba(10,18,16,.78)}.dwp-film-large button:focus-visible,.dwp-film-large a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}');
+ film.out.style.cssText='color:#fff;text-underline-offset:.2em';x.type='button';
+ bar.append(name,x);foot.append(film.out);d.append(st,bar,film.frame,foot);document.body.append(d);
+ function back(){if(d.open&&Date.now()-lastTab>400&&document.activeElement===film.frame)d.focus({preventScroll:true})}
+ function blurred(){setTimeout(back,250)}
+ d.addEventListener('close',function(){window.removeEventListener('blur',blurred);page.style.overflow=old;d.remove();a.focus({preventScroll:true})});
+ d.addEventListener('keydown',function(e){e.stopPropagation()});
+ d.addEventListener('click',function(e){e.stopPropagation();if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+ x.addEventListener('click',function(){d.close()});
+ page.style.overflow='hidden';d.showModal();d.focus();
+ window.addEventListener('blur',blurred); // a click in the film takes the keyboard; give it back so Escape still closes
+}
+function inPlace(a){
+ var film=makeFilm(a),f=film.frame,box=el('span','display:block;width:100%;text-align:left'),row=el('span','display:block;margin-top:.4rem;font-size:.9rem');
+ box.className='dwp-film';row.append(film.out);box.append(f,row);
+ a.hidden=true;a.style.setProperty('display','none','important');a.after(box);
+ if(window.ResizeObserver)new ResizeObserver(function(){if(f.isConnected&&!f.offsetWidth)say(f,'pauseVideo')}).observe(f);
+ open.push(f);box.tabIndex=-1;box.style.outline='0';box.focus({preventScroll:true}); // not the film itself: a click in it is how we know someone took over
+}
+document.addEventListener('keydown',function(e){if(e.key==='Tab')lastTab=Date.now()},true);
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&!e.target.open)open.forEach(function(f){if(e.target.contains(f))say(f,'pauseVideo')})},true);
+document.addEventListener('click',function(e){
+ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.composedPath().find(function(n){return n.matches&&n.matches('a[data-film],a[data-watch]')});
+ if(!a)return;
+ var wide=a.parentElement.clientWidth>=ROOM;
+ if(!wide&&!window.HTMLDialogElement)return; // very old browser: just follow the link
+ e.preventDefault();
+ open=open.filter(function(f){if(f.isConnected)say(f,'pauseVideo');return f.isConnected});
+ if(wide)inPlace(a);else large(a);
+});
+})();

@@ -268,3 +268,17 @@
 :where([data-dwp-map]) #cases > .case:not(.case-collapsed):has(> h3 > .case-toggle) > :is(h3 + .kind, h3 + .kind + .event-dates) {
  padding-inline-start:13.88px;
 }
+
+/* r124: the link to a story page, set like a magazine inset inside Full story */
+[data-dwp-map] .case .event-story > .map-spotlight-link.spotlight-inset {
+  margin:1rem calc(var(--dwp-story-gutter) + .5rem); padding:.6rem .2rem .65rem; text-align:center;
+  background:#f4f1e4; border-block:1px solid #6f8f86;
+}
+[data-dwp-map] .case .spotlight-inset a.map-spotlight-target {width:auto}
+[data-dwp-map] .case .spotlight-inset .spotlight-badge {margin:0 auto .25rem; padding-block:.1rem}
+[data-dwp-map] .case .spotlight-inset .map-spotlight-headline {display:block; margin:0; font-size:.84rem; line-height:1.3; text-wrap:balance}
+
+/* Impact mark: icon plus word, so it never depends on color. It wraps rather than disappearing on a narrow card. */
+:where([data-dwp-map]) .compact-impact-mark {display:inline-flex;align-items:center;gap:.28em;flex:none;white-space:nowrap;font-weight:700;margin-inline-start:.3em}
+:where([data-dwp-map]) .compact-impact-mark svg {width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:where([data-dwp-map]) .case.case-collapsed .compact-map-browse-line:has(> .compact-impact-mark) {flex-wrap:wrap;max-height:none;overflow:visible}
