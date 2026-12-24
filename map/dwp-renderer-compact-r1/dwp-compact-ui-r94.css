@@ -282,3 +282,8 @@
 :where([data-dwp-map]) .compact-impact-mark {display:inline-flex;align-items:center;gap:.28em;flex:none;white-space:nowrap;font-weight:700;margin-inline-start:.3em}
 :where([data-dwp-map]) .compact-impact-mark svg {width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 :where([data-dwp-map]) .case.case-collapsed .compact-map-browse-line:has(> .compact-impact-mark) {flex-wrap:wrap;max-height:none;overflow:visible}
+
+/* Explainer words inside Full story: dotted underline plus a small i, so they never depend on color. */
+:where([data-dwp-map]) .case .event-story .map-context-trigger {display:inline;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;white-space:nowrap;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.18em;cursor:pointer;vertical-align:baseline}
+:where([data-dwp-map]) .case .event-story .map-context-trigger:is(:hover,[aria-expanded="true"]) {text-decoration-style:solid}
+:where([data-dwp-map]) .case .event-story .map-context-trigger::after {content:"i";content:"i" / "";display:inline-block;box-sizing:border-box;width:1.25em;height:1.25em;margin-left:.3em;border:1.5px solid currentColor;border-radius:50%;font:700 .74em/1.1em Georgia,serif;text-align:center;vertical-align:.1em}
