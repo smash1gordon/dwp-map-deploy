@@ -1,4 +1,4 @@
-import {mountDwpMap} from './dwp-renderer-compact-r1/dwp-map-embed-compact-r151.mjs';
+import {mountDwpMap} from './dwp-renderer-compact-r1/dwp-map-embed-compact-r152.mjs';
 
 const chapter = '/democracy-without-politicians/chapter-01.html';
 const from = new URLSearchParams(location.search).get('from');
@@ -22,7 +22,7 @@ mountDwpMap(root, {
   filterChips: true,
   infoTabs: { suggest: 'Suggest' },
   menuLabels: { power: 'Impact', comparison: 'Other' },
-  placeOutlinesURL: '/map/assets/place-outlines.json?v=1',
+  placeOutlinesURL: '/map/assets/place-outlines.json?v=2',
   shareBaseURL: '/map/',
   revalidateStories: true,
   onBreadcrumb: (event, key, info) => window.dwpMapBreadcrumb?.(event, key, info),
