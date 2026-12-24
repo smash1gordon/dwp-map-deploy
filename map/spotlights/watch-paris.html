@@ -13,6 +13,7 @@ h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(1.7rem,4.6vw
 .lede{font-size:1.1rem;margin:0 0 1.2rem;max-width:44rem}
 #stage{background:#0d1614;border-radius:.45rem;overflow:hidden}
 #film{position:relative;aspect-ratio:16/9;background:#000}#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#film.tall{aspect-ratio:9/16;height:min(68vh,640px);max-width:100%;margin:auto}@media(max-width:600px){#film.tall{height:50vh}}.inbox #film.tall{aspect-ratio:16/9;height:auto}
 #cap{color:#fff;padding:.7rem 1rem .9rem;min-height:7.4rem;font-size:clamp(1.15rem,2.9vw,1.55rem);line-height:1.35;text-align:center;display:flex;flex-direction:column;justify-content:center}
 #who{font-size:.86rem;font-weight:700;color:#d9e6df;margin:0 0 .15rem}#line{margin:0;text-wrap:balance}
 #cap.screen #line{font-style:italic}
@@ -28,7 +29,7 @@ li button:hover{background:#e5eee6}li button[aria-current]{border-left-color:#19
 </style></head><body>
 <header><strong>Citizens’ Assemblies Around the World</strong><a href="/map/#dwp=1&amp;event=md-1edb17203404&amp;time=past">← Paris on the map</a></header>
 <main><p class="kicker">Paris · Citizens’ assembly, 2024</p><h1>A night out with people who sleep on the street</h1><p class="lede">One group in the Paris Citizens’ Assembly was working on homelessness. So two members, Rita and Kheir, went out one January night to meet the people they’d been talking about.</p>
-<div id="stage"><div id="film"><iframe id="player" title="A night out with people who sleep on the street (film in French)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div id="stage"><div id="film" class=""><iframe id="player" title="A night out with people who sleep on the street (film in French)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div id="cap"><p id="who"></p><p id="line">Press play. The English appears here.</p></div></div>
 <div class="bar"><span>Film: City of Paris · 2 minutes, in French</span><button type="button" id="big" hidden>Fill the screen</button></div>
 <p id="fail" hidden>The film won’t play here. <a href="https://www.youtube.com/watch?v=W1NOA-jAl4I" target="_blank" rel="noopener">Watch it on YouTube ↗</a> and follow the English below.</p>
@@ -49,24 +50,46 @@ function startGuard(start){
   last=t;at=n;return false;
  };
 }
+/* The keys YouTube uses, so they work without clicking in the film first. */
+function filmKey(e){
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return '';
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return '';
+ var k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(k===' '&&e.target.closest&&e.target.closest('button'))return ''; // Space still presses a button
+ if(e.shiftKey&&!/^[a-z]$/.test(k))return '';
+ return {ArrowLeft:'-5',ArrowRight:'+5',j:'-10',l:'+10',' ':'play',k:'play',m:'mute',ArrowUp:'louder',ArrowDown:'quieter'}[k]||'';
+}
 var inbox=window.parent!==window&&/^#play/.test(location.hash);if(inbox){document.documentElement.className='inbox';document.body.className='inbox'}
-var cues=[[0.1, 2.2, "A volunteer", "Good evening, ma’am."], [2.4, 4.6, "A volunteer", "We’re volunteers from Paris city hall."], [4.6, 6.8, "A volunteer", "Do you have a place to sleep tonight?"], [6.8, 12.9, "ON SCREEN", "The Citizens’ Assembly takes part in the Night of Solidarity, as part of its work on people living on the street"], [12.9, 16.4, "ON SCREEN", "We followed Rita and Kheir"], [16.4, 20.9, "Kheir, assembly member", "The Paris Citizens’ Assembly is 100 people, 100 Parisians picked by lottery,"], [20.9, 23.9, "Kheir, assembly member", "and we’re working on people who live on the street."], [23.9, 30.4, "Kheir, assembly member", "So it was important to me to face what it’s like out here, so to speak, and to meet these people."], [31.4, 34.1, "A volunteer", "We’re here, and we’ll start over there. Off we go."], [34.1, 39.6, "A volunteer", "Good evening, ma’am. Tonight is the Night of Solidarity. Do you have somewhere to sleep tonight?"], [40.1, 44.6, "Rita Abou Khalil, assembly member", "We saw a woman who is clearly sleeping outside tonight."], [44.6, 49.4, "Rita Abou Khalil, assembly member", "But she made signs to tell us that she can’t speak or hear."], [49.6, 56.1, "Rita Abou Khalil, assembly member", "Still, with a few signs, we could understand that she’s sleeping there tonight, and that it’s not her first night here."], [61.0, 65.1, "A volunteer", "Good evening, we’re part of the Night of Solidarity. Do you know what that is?"], [65.1, 71.6, "A volunteer", "We’re volunteers from Paris city hall. We’re walking around to meet people who are on the street."], [72.8, 80.3, "Rita Abou Khalil, assembly member", "I really think it made real a lot of situations that we’d imagined, that we’d talked about."], [80.3, 84.1, "A member, off camera", "We told ourselves we could maybe try to share a bit of this experience,"], [84.1, 89.3, "Kheir, assembly member", "above all this sensation, this feeling, that the human side really matters."], [89.3, 93.7, "Kheir, assembly member", "You feel it when you go up to people who are on the street."], [93.8, 100.1, "A member, off camera", "We’ll be able to take part more, and talk about our experience and what we saw tonight."], [100.1, 106.1, "A member, off camera", "I think all of this deserves to be explained more fully to the rest of the Citizens’ Assembly."]],$=function(i){return document.getElementById(i)},p,ready=false,now=-2,timer,start=parseInt((/^#play=(\d+)$/.exec(location.hash)||[])[1]||'0',10),guard=startGuard(start),touched=false;
+var cues=[[0.1, 2.2, "A volunteer", "Good evening, ma’am."], [2.4, 4.6, "A volunteer", "We’re volunteers from Paris city hall."], [4.6, 6.8, "A volunteer", "Do you have a place to sleep tonight?"], [6.8, 12.9, "ON SCREEN", "The Citizens’ Assembly takes part in the Night of Solidarity, as part of its work on people living on the street"], [12.9, 16.4, "ON SCREEN", "We followed Rita and Kheir"], [16.4, 20.9, "Kheir, assembly member", "The Paris Citizens’ Assembly is 100 people, 100 Parisians picked by lottery,"], [20.9, 23.9, "Kheir, assembly member", "and we’re working on people who live on the street."], [23.9, 30.4, "Kheir, assembly member", "So it was important to me to face what it’s like out here, so to speak, and to meet these people."], [31.4, 34.1, "A volunteer", "We’re here, and we’ll start over there. Off we go."], [34.1, 39.6, "A volunteer", "Good evening, ma’am. Tonight is the Night of Solidarity. Do you have somewhere to sleep tonight?"], [40.1, 44.6, "Rita Abou Khalil, assembly member", "We saw a woman who is clearly sleeping outside tonight."], [44.6, 49.4, "Rita Abou Khalil, assembly member", "But she made signs to tell us that she can’t speak or hear."], [49.6, 56.1, "Rita Abou Khalil, assembly member", "Still, with a few signs, we could understand that she’s sleeping there tonight, and that it’s not her first night here."], [61.0, 65.1, "A volunteer", "Good evening, we’re part of the Night of Solidarity. Do you know what that is?"], [65.1, 71.6, "A volunteer", "We’re volunteers from Paris city hall. We’re walking around to meet people who are on the street."], [72.8, 80.3, "Rita Abou Khalil, assembly member", "I really think it made real a lot of situations that we’d imagined, that we’d talked about."], [80.3, 84.1, "A member, off camera", "We told ourselves we could maybe try to share a bit of this experience,"], [84.1, 89.3, "Kheir, assembly member", "above all this sensation, this feeling, that the human side really matters."], [89.3, 93.7, "Kheir, assembly member", "You feel it when you go up to people who are on the street."], [93.8, 100.1, "A member, off camera", "We’ll be able to take part more, and talk about our experience and what we saw tonight."], [100.1, 106.1, "A member, off camera", "I think all of this deserves to be explained more fully to the rest of the Citizens’ Assembly."]],$=function(i){return document.getElementById(i)},p,ready=false,now=-2,timer,start=parseInt((/^#play=(\d+)$/.exec(location.hash)||[])[1]||'0',10),guard=startGuard(start),touched=false,aim=0,aimed=0,loud=0,louded=0;
 var stage=$('stage'),frame=$('player'),btns=[].slice.call(document.querySelectorAll('#lines button'));
 frame.src='https://www.youtube-nocookie.com/embed/W1NOA-jAl4I?enablejsapi=1&playsinline=1&rel=0&fs=0&origin='+encodeURIComponent(location.origin);
 function show(i){if(i===now)return;now=i;var c=cues[i],screen=c&&c[2]==='ON SCREEN';
  $('who').textContent=c?(screen?'Words on screen':c[2]):'';$('line').textContent=c?c[3]:'♪';$('cap').className=screen?'screen':'';
  btns.forEach(function(b,n){if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-function tick(){var t=p.getCurrentTime(),k=-1;if(p.getPlayerState()!==2&&guard(t,touched)){p.seekTo(start,true);t=start}for(var i=0;i<cues.length;i++)if(t>=cues[i][0]&&t<cues[i][1])k=i;show(k)}
+function tick(at){var t=p.getCurrentTime(),k=-1;if(p.getPlayerState()!==2&&guard(t,touched)){p.seekTo(start,true);t=start}if(typeof at==='number')t=at;for(var i=0;i<cues.length;i++)if(t>=cues[i][0]&&t<cues[i][1])k=i;show(k)}
 window.onYouTubeIframeAPIReady=function(){p=new YT.Player('player',{events:{
  onReady:function(){ready=true;if(/^#play/.test(location.hash)){p.seekTo(start,true);p.playVideo()}},
- onStateChange:function(e){if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(tick,100);if(e.data===1||e.data===2)tick()},
+ onStateChange:function(e){if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(function(){tick()},100);if(e.data===1||e.data===2)tick()},
  onError:function(){$('fail').hidden=false}}})};
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){$('fail').hidden=false};document.head.appendChild(s);
 $('lines').onclick=function(e){var b=e.target.closest('button');if(!b||!ready)return;guard=function(){return false};show(+b.dataset.i);p.seekTo(cues[b.dataset.i][0]+.05,true);p.playVideo();stage.scrollIntoView({block:'nearest'})};
+function press(k,again){
+ if(!ready||again&&(k==='play'||k==='mute'))return;
+ var st=p.getPlayerState();
+ if(k==='play'){if(st===1||st===3)p.pauseVideo();else p.playVideo()}
+ else if(k==='mute'){if(p.isMuted())p.unMute();else p.mute()}
+ else if(k==='louder'||k==='quieter'){loud=Math.max(0,Math.min(100,(Date.now()-louded<800?loud:p.getVolume())+(k==='louder'?5:-5)));louded=Date.now();if(k==='louder'&&p.isMuted())p.unMute();p.setVolume(loud)}
+ else{guard=function(){return false};var end=p.getDuration();aim=Math.max(0,(Date.now()-aimed<800?aim:p.getCurrentTime())+Number(k));if(end)aim=Math.min(aim,end-1);aimed=Date.now();p.seekTo(aim,true);tick(aim)}
+}
+document.addEventListener('keydown',function(e){
+ var k=filmKey(e),near=inbox||document.fullscreenElement===stage||stage.contains(e.target);
+ if(!k||!near&&/^(louder|quieter)$/.test(k)||!near&&e.key===' ')return; // these still scroll the page while you read
+ e.preventDefault();press(k,e.repeat);
+});
 $('orig').onclick=function(){var on=$('lines').classList.toggle('both');this.setAttribute('aria-pressed',on);this.textContent=(on?'Hide':'Show')+' the French'+(on?'':' too')};
 if(inbox&&window.ResizeObserver)new ResizeObserver(function(){parent.postMessage({dwpFilmHeight:document.querySelector('main').offsetHeight},location.origin)}).observe(document.querySelector('main'));
 window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===frame)touched=true})});
-window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='dwp-pause'&&ready)p.pauseVideo()});
-if(stage.requestFullscreen&&document.fullscreenEnabled){$('big').hidden=false;$('big').onclick=function(){stage.requestFullscreen()}}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='dwp-pause'&&ready)p.pauseVideo();if(e.origin===location.origin&&e.data&&e.data.dwpFilmKey)press(e.data.dwpFilmKey)});
+if(stage.requestFullscreen&&document.fullscreenEnabled){$('big').hidden=false;stage.tabIndex=-1;stage.style.outline='0';$('big').onclick=function(){stage.requestFullscreen();stage.focus()}}
 })();
 </script></body></html>

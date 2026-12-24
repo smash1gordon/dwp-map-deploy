@@ -13,6 +13,7 @@ h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(1.7rem,4.6vw
 .lede{font-size:1.1rem;margin:0 0 1.2rem;max-width:44rem}
 #stage{background:#0d1614;border-radius:.45rem;overflow:hidden}
 #film{position:relative;aspect-ratio:16/9;background:#000}#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#film.tall{aspect-ratio:9/16;height:min(68vh,640px);max-width:100%;margin:auto}@media(max-width:600px){#film.tall{height:50vh}}.inbox #film.tall{aspect-ratio:16/9;height:auto}
 #cap{color:#fff;padding:.7rem 1rem .9rem;min-height:7.4rem;font-size:clamp(1.15rem,2.9vw,1.55rem);line-height:1.35;text-align:center;display:flex;flex-direction:column;justify-content:center}
 #who{font-size:.86rem;font-weight:700;color:#d9e6df;margin:0 0 .15rem}#line{margin:0;text-wrap:balance}
 #cap.screen #line{font-style:italic}
@@ -28,7 +29,7 @@ li button:hover{background:#e5eee6}li button[aria-current]{border-left-color:#19
 </style></head><body>
 <header><strong>Citizens’ Assemblies Around the World</strong><a href="/map/#dwp=1&amp;event=sfb-1012&amp;time=past">← Madrid on the map</a></header>
 <main><p class="kicker">Madrid · City Observatory, 2019</p><h1>49 residents meet to keep an eye on city hall</h1><p class="lede">On a Saturday in March 2019, 49 residents picked by lottery sat down in Madrid’s council chamber. The panel was meant to be permanent. A new city government closed it soon after.</p>
-<div id="stage"><div id="film"><iframe id="player" title="49 residents meet to keep an eye on city hall (film in Spanish)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div id="stage"><div id="film" class=""><iframe id="player" title="49 residents meet to keep an eye on city hall (film in Spanish)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div id="cap"><p id="who"></p><p id="line">Press play. The English appears here.</p></div></div>
 <div class="bar"><span>Film: City of Madrid · 2 minutes, in Spanish</span><button type="button" id="big" hidden>Fill the screen</button></div>
 <p id="fail" hidden>The film won’t play here. <a href="https://www.youtube.com/watch?v=jdD95MSZ-YI" target="_blank" rel="noopener">Watch it on YouTube ↗</a> and follow the English below.</p>
@@ -49,24 +50,46 @@ function startGuard(start){
   last=t;at=n;return false;
  };
 }
+/* The keys YouTube uses, so they work without clicking in the film first. */
+function filmKey(e){
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return '';
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return '';
+ var k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(k===' '&&e.target.closest&&e.target.closest('button'))return ''; // Space still presses a button
+ if(e.shiftKey&&!/^[a-z]$/.test(k))return '';
+ return {ArrowLeft:'-5',ArrowRight:'+5',j:'-10',l:'+10',' ':'play',k:'play',m:'mute',ArrowUp:'louder',ArrowDown:'quieter'}[k]||'';
+}
 var inbox=window.parent!==window&&/^#play/.test(location.hash);if(inbox){document.documentElement.className='inbox';document.body.className='inbox'}
-var cues=[[3.6, 7.6, "ON SCREEN", "Saturday, March 30. First meeting of the Madrid City Observatory"], [20.5, 23.7, "ON SCREEN", "49 people will study the city’s work and make proposals for a year"], [24.4, 28.0, "ON SCREEN", "27 women and 22 men agreed to take part as volunteers"], [29.9, 42.8, "Pablo Soto, city councillor for participation", "In Madrid we wanted to take a step and get this practice going: bringing in residents from all over the city, of all ages, who represent the population, to solve problems."], [42.9, 49.9, "Pablo Soto, city councillor for participation", "And not just one problem. We want this to be a lasting body. We want you to be part of what the city does."], [52.1, 59.6, "Manuela Carmena, mayor of Madrid", "I think it’s very important to have this kind of participation, so the first thing I’ll do is give you my warmest thanks."], [59.6, 72.2, "Manuela Carmena, mayor of Madrid", "Then I want to say how lucky we are to have the Constitution of 1978, which has given our country such an interesting time of living well together."], [72.2, 78.1, "Manuela Carmena, mayor of Madrid", "The way for us to move forward is to deepen that way of living together,"], [78.1, 87.6, "Manuela Carmena, mayor of Madrid", "and to want to be, as I think we should be, an example of democracy for countries that don’t have it, for Europe, and I’d say for the world."], [95.8, 106.6, "A panel member", "I’d like to know: those of us taking part, besides voting on the proposals, can we at some point start a proposal of our own inside the group?"], [107.0, 113.5, "Pablo Soto, city councillor for participation", "And this really is something completely new: anyone in Madrid can put forward a proposal,"], [113.5, 118.3, "Pablo Soto, city councillor for participation", "so it’s not only us politicians who decide which subjects you can take up."], [118.6, 121.4, "ON SCREEN", "The City Observatory is a permanent body for public participation"], [128.5, 131.6, "ON SCREEN", "The first term will run until March 2020"]],$=function(i){return document.getElementById(i)},p,ready=false,now=-2,timer,guard=startGuard(0),touched=false;
+var cues=[[3.6, 7.6, "ON SCREEN", "Saturday, March 30. First meeting of the Madrid City Observatory"], [20.5, 23.7, "ON SCREEN", "49 people will study the city’s work and make proposals for a year"], [24.4, 28.0, "ON SCREEN", "27 women and 22 men agreed to take part as volunteers"], [29.9, 42.8, "Pablo Soto, city councillor for participation", "In Madrid we wanted to take a step and get this practice going: bringing in residents from all over the city, of all ages, who represent the population, to solve problems."], [42.9, 49.9, "Pablo Soto, city councillor for participation", "And not just one problem. We want this to be a lasting body. We want you to be part of what the city does."], [52.1, 59.6, "Manuela Carmena, mayor of Madrid", "I think it’s very important to have this kind of participation, so the first thing I’ll do is give you my warmest thanks."], [59.6, 72.2, "Manuela Carmena, mayor of Madrid", "Then I want to say how lucky we are to have the Constitution of 1978, which has given our country such an interesting time of living well together."], [72.2, 78.1, "Manuela Carmena, mayor of Madrid", "The way for us to move forward is to deepen that way of living together,"], [78.1, 87.6, "Manuela Carmena, mayor of Madrid", "and to want to be, as I think we should be, an example of democracy for countries that don’t have it, for Europe, and I’d say for the world."], [95.8, 106.6, "A panel member", "I’d like to know: those of us taking part, besides voting on the proposals, can we at some point start a proposal of our own inside the group?"], [107.0, 113.5, "Pablo Soto, city councillor for participation", "And this really is something completely new: anyone in Madrid can put forward a proposal,"], [113.5, 118.3, "Pablo Soto, city councillor for participation", "so it’s not only us politicians who decide which subjects you can take up."], [118.6, 121.4, "ON SCREEN", "The City Observatory is a permanent body for public participation"], [128.5, 131.6, "ON SCREEN", "The first term will run until March 2020"]],$=function(i){return document.getElementById(i)},p,ready=false,now=-2,timer,start=parseInt((/^#play=(\d+)$/.exec(location.hash)||[])[1]||'0',10),guard=startGuard(start),touched=false,aim=0,aimed=0,loud=0,louded=0;
 var stage=$('stage'),frame=$('player'),btns=[].slice.call(document.querySelectorAll('#lines button'));
 frame.src='https://www.youtube-nocookie.com/embed/jdD95MSZ-YI?enablejsapi=1&playsinline=1&rel=0&fs=0&origin='+encodeURIComponent(location.origin);
 function show(i){if(i===now)return;now=i;var c=cues[i],screen=c&&c[2]==='ON SCREEN';
  $('who').textContent=c?(screen?'Words on screen':c[2]):'';$('line').textContent=c?c[3]:'♪';$('cap').className=screen?'screen':'';
  btns.forEach(function(b,n){if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-function tick(){var t=p.getCurrentTime(),k=-1;if(p.getPlayerState()!==2&&guard(t,touched)){p.seekTo(0,true);t=0}for(var i=0;i<cues.length;i++)if(t>=cues[i][0]&&t<cues[i][1])k=i;show(k)}
+function tick(at){var t=p.getCurrentTime(),k=-1;if(p.getPlayerState()!==2&&guard(t,touched)){p.seekTo(start,true);t=start}if(typeof at==='number')t=at;for(var i=0;i<cues.length;i++)if(t>=cues[i][0]&&t<cues[i][1])k=i;show(k)}
 window.onYouTubeIframeAPIReady=function(){p=new YT.Player('player',{events:{
- onReady:function(){ready=true;if(location.hash==='#play'){p.seekTo(0,true);p.playVideo()}},
- onStateChange:function(e){if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(tick,100);if(e.data===1||e.data===2)tick()},
+ onReady:function(){ready=true;if(/^#play/.test(location.hash)){p.seekTo(start,true);p.playVideo()}},
+ onStateChange:function(e){if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(function(){tick()},100);if(e.data===1||e.data===2)tick()},
  onError:function(){$('fail').hidden=false}}})};
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){$('fail').hidden=false};document.head.appendChild(s);
 $('lines').onclick=function(e){var b=e.target.closest('button');if(!b||!ready)return;guard=function(){return false};show(+b.dataset.i);p.seekTo(cues[b.dataset.i][0]+.05,true);p.playVideo();stage.scrollIntoView({block:'nearest'})};
+function press(k,again){
+ if(!ready||again&&(k==='play'||k==='mute'))return;
+ var st=p.getPlayerState();
+ if(k==='play'){if(st===1||st===3)p.pauseVideo();else p.playVideo()}
+ else if(k==='mute'){if(p.isMuted())p.unMute();else p.mute()}
+ else if(k==='louder'||k==='quieter'){loud=Math.max(0,Math.min(100,(Date.now()-louded<800?loud:p.getVolume())+(k==='louder'?5:-5)));louded=Date.now();if(k==='louder'&&p.isMuted())p.unMute();p.setVolume(loud)}
+ else{guard=function(){return false};var end=p.getDuration();aim=Math.max(0,(Date.now()-aimed<800?aim:p.getCurrentTime())+Number(k));if(end)aim=Math.min(aim,end-1);aimed=Date.now();p.seekTo(aim,true);tick(aim)}
+}
+document.addEventListener('keydown',function(e){
+ var k=filmKey(e),near=inbox||document.fullscreenElement===stage||stage.contains(e.target);
+ if(!k||!near&&/^(louder|quieter)$/.test(k)||!near&&e.key===' ')return; // these still scroll the page while you read
+ e.preventDefault();press(k,e.repeat);
+});
 $('orig').onclick=function(){var on=$('lines').classList.toggle('both');this.setAttribute('aria-pressed',on);this.textContent=(on?'Hide':'Show')+' the Spanish'+(on?'':' too')};
 if(inbox&&window.ResizeObserver)new ResizeObserver(function(){parent.postMessage({dwpFilmHeight:document.querySelector('main').offsetHeight},location.origin)}).observe(document.querySelector('main'));
 window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===frame)touched=true})});
-window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='dwp-pause'&&ready)p.pauseVideo()});
-if(stage.requestFullscreen&&document.fullscreenEnabled){$('big').hidden=false;$('big').onclick=function(){stage.requestFullscreen()}}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='dwp-pause'&&ready)p.pauseVideo();if(e.origin===location.origin&&e.data&&e.data.dwpFilmKey)press(e.data.dwpFilmKey)});
+if(stage.requestFullscreen&&document.fullscreenEnabled){$('big').hidden=false;stage.tabIndex=-1;stage.style.outline='0';$('big').onclick=function(){stage.requestFullscreen();stage.focus()}}
 })();
 </script></body></html>
