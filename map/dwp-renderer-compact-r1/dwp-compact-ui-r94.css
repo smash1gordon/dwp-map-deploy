@@ -1,0 +1,270 @@
+/* The disclosure heading remains full width; all story blocks use one gutter. */
+:where([data-dwp-map]) details.event-story {
+  --dwp-story-gutter: 1rem;
+}
+:where([data-dwp-map]) details.event-story > :not(summary) {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2 * var(--dwp-story-gutter));
+  overflow-wrap: anywhere;
+}
+:where([data-dwp-map]) .case details.event-story > :not(summary) {
+  margin-inline: var(--dwp-story-gutter);
+}
+:where([data-dwp-map]) .case details.event-story > .map-spotlight-link {
+  padding-inline: 0;
+}
+:where([data-dwp-map]) .case details.event-story > .story-photo-inset {
+  margin-inline-start: 1.25rem;
+  margin-inline-end: var(--dwp-story-gutter);
+}
+@media (max-width: 700px) {
+  :where([data-dwp-map]) .case details.event-story > .story-photo-inset {
+    margin-inline-start: var(--dwp-story-gutter);
+  }
+}
+
+:where([data-dwp-map]) .map-hover-label {
+  padding: 2px 5px;
+  pointer-events: none;
+}
+
+/* The original catalogue text shares the same left and right edges as sources. */
+:where([data-dwp-map]) .case .source-catalogue-notes {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:where([data-dwp-map]) .case .source-catalogue-notes > :is(blockquote,p,dl) {
+  margin-inline: 0;
+}
+
+:where([data-dwp-map]) .case .compact-status-line {display:none}
+:where([data-dwp-map]) .case.case-collapsed .compact-status-line {
+  display:flex;align-items:center;gap:.4em;flex-basis:100%;
+  flex-wrap:wrap;white-space:normal;
+}
+:where([data-dwp-map]) .case .compact-status-year {font-weight:650}
+:where([data-dwp-map]) .case .compact-status-pill {
+  font-size:.94em;padding:0 .48em;border:1px solid currentColor;
+  border-radius:999px;line-height:1.35;font-weight:650;
+}
+
+:where([data-dwp-map]) .case .compact-status-standing {
+  background:#fae7a4;color:#473100;border-color:#927023;
+}
+
+/* Pull the first section up without crowding later section breaks. */
+:where([data-dwp-map]) #cases > .activity-group:first-child {margin-block-start: .15rem; padding-block-start: .2rem;}
+:where([data-dwp-map].dwp-count-pills) .case-panel:has(> #cases > .activity-group:first-child) > .results-view-actions:not(:has(> :not([hidden],#show-view-events-results))) {display:none;}
+
+ /* Same readable button face at every close zoom; keep the larger touch target. */
+ :where([data-dwp-map]) :is(.uk-map-callout,.eu-map-callout){width:32px;height:22px}
+ :where([data-dwp-map]) :is(.uk-map-callout,.eu-map-callout)>span{width:32px;height:22px;padding:0 5px;font-size:12px;line-height:1}
+ @media(pointer:coarse){:where([data-dwp-map]) :is(.uk-map-callout,.eu-map-callout){width:44px;height:44px}}
+ 
+:where([data-dwp-map]) .dwp-scope-count{margin:0 0 5px;font-size:13px;line-height:1.35;font-weight:650}
+
+:where([data-dwp-map].dwp-count-pills) .case-panel > .results-view-actions:not(:has(> :not([hidden],#show-view-events-results))) {display:none}
+:where([data-dwp-map].dwp-count-pills) .case-panel .map-list-actions {
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ flex-wrap:wrap;margin:0 0 7px;min-inline-size:0;
+}
+:where([data-dwp-map]) .case-panel .map-list-actions[hidden],
+:where([data-dwp-map]) .case-panel.surprise-card-only > .map-list-actions {display:none!important}
+:where([data-dwp-map]) .map-list-actions .map-list-order {
+ margin:0;font-size:.82rem;line-height:1.3;color:var(--dwp-map-muted,#40554b);
+}
+:where([data-dwp-map]) .map-list-actions .share-view {
+ margin:0 0 0 auto;padding:3px 0;min-height:27px;white-space:nowrap;
+}
+:where([data-dwp-map].dwp-count-pills) .case-panel #cases > .case:first-child {padding-block-start:6px}
+@media(pointer:coarse){:where([data-dwp-map]) .map-list-actions .share-view {min-height:34px}}
+
+:where([data-dwp-map]) #cases > .case,
+:where([data-dwp-map]) #cases > .case:first-child {padding-inline:7px 8px}
+:where([data-dwp-map]) #cases > .case > h3:has(.case-toggle) {padding-inline-start:1.18em}
+:where([data-dwp-map]) #cases > .case:not(.scroll-map-focus,.sidebar-selected) {
+ border-bottom-color:transparent;box-shadow:inset 0 0 0 1px #dce3db;
+}
+:where([data-dwp-map]) .dwp-keep-title-token {white-space:nowrap}
+
+/* Match the dropdown label, not its disclosure triangle. */
+:where([data-dwp-map]) .case details.selection-detail > p {margin-inline-start:1em}
+
+:where([data-dwp-map]) #cases > .case[data-activity-group][hidden] {display:none!important}
+:where([data-dwp-map]) .activity-group:has(> .activity-group-toggle) {padding:0}
+:where([data-dwp-map]) .activity-group-toggle {
+ display:flex;width:100%;align-items:baseline;gap:.45em;padding:.42rem .55rem;
+ text-align:start;background:none;border:0;color:inherit;font:inherit;
+}
+:where([data-dwp-map]) .activity-group-arrow {display:inline-block;flex:none}
+:where([data-dwp-map]) .activity-group-toggle[aria-expanded="false"] .activity-group-arrow {transform:rotate(-90deg)}
+
+:where([data-dwp-map]) .results-pagination[hidden],
+:where([data-dwp-map]) .results-pagination > button[hidden] {display:none!important}
+
+:where([data-dwp-map]) .case details.cir-explainer > p {margin-inline-start:1em}
+
+:where([data-dwp-map]) .activity-group:has(> .activity-group-toggle) {
+ background:#edf3ef;border-radius:4px 4px 0 0;color:#233d33;
+}
+:where([data-dwp-map]) .activity-group-toggle {align-items:center;min-block-size:36px}
+:where([data-dwp-map]) .activity-group-toggle:hover {background:#e3ece6}
+:where([data-dwp-map]) .activity-group-arrow {font-size:1.3em;line-height:1}
+@media(pointer:coarse){:where([data-dwp-map]) .activity-group-toggle {min-block-size:44px}}
+
+/* Keep the compact headline in place when only the reading body expands. */
+:where([data-dwp-map]) #cases > .case:not(.case-collapsed):has(>h3>.case-toggle) {padding-inline:12px}
+:where([data-dwp-map]) #cases > .case:not(.case-collapsed) > h3:has(>.case-toggle) {margin-inline:-5px -4px}
+:where([data-dwp-map]) #cases > .activity-group:has(>.activity-group-toggle) {margin-block-end:6px}
+
+/* Align the disclosure to the first title line, not the wrapped title. */
+:where([data-dwp-map]) #cases > .case > h3 > .case-toggle {
+ line-height:inherit; top:calc((1lh - 1.5em) / 2); height:1.5em;
+ width:1.18em; display:grid; place-items:center;
+}
+:where([data-dwp-map]) #cases > .case > h3 > .case-toggle::before {
+ content:""; width:6px; height:6px; background:currentColor;
+ clip-path:polygon(0 15%,100% 15%,50% 90%);
+}
+:where([data-dwp-map]) #cases > .case > h3 > .case-toggle:focus-visible {outline-offset:-2px}
+
+:where([data-dwp-map]) .filter-chips:not([hidden]){margin-bottom:6px}
+
+/* DWP standalone atlas treatment. */
+
+:where([data-dwp-map].dwp-map-standalone) .page-scroll-gutter {
+  background:color-mix(in srgb,var(--dwp-map-panel,#edf1ec) 34%,var(--dwp-map-paper,#fffefb));
+  border-left:1px solid #dbe3dc;
+}
+:where([data-dwp-map].dwp-map-standalone) .page-scroll-gutter span {
+  background:transparent;
+}
+:where([data-dwp-map].dwp-map-standalone) .page-scroll-gutter span::after {
+  font-size:20px;
+  margin-top:5px;
+}
+:where([data-dwp-map].dwp-map-standalone) .case-panel {border-left-color:#dbe3dc}
+:where([data-dwp-map].dwp-map-standalone) #cases > .case:not(.scroll-map-focus,.sidebar-selected) {
+  box-shadow:inset 0 0 0 1px #e8ede7;
+  border-color:transparent;
+}
+
+:where([data-dwp-map].dwp-map-standalone){--dwp-map-land:#efeedf;--dwp-map-national:#137b51}
+
+/* Keep the hit target fixed; animate only the triangle. */
+:where([data-dwp-map]) #cases > .case > h3 > .case-toggle::before {scale:1.3}
+@keyframes dwp-disclosure-pulse-r56 {
+  0% {scale:1.3}
+  47% {scale:2.3}
+  100% {scale:1.7}
+}
+@media(hover:hover) {
+  :where([data-dwp-map]) #cases > .case > h3 > .case-toggle:hover::before {
+    color:#b21d23;scale:1.7;animation:dwp-disclosure-pulse-r56 250ms ease-out both
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  :where([data-dwp-map]) #cases > .case > h3 > .case-toggle:hover::before {animation:none}
+}
+
+/* Treat the collapsed card as a generous pointer target; the two real buttons remain keyboard targets. */
+:where([data-dwp-map]) #cases > .case.case-collapsed:has(>h3>.sidebar-event-select) {cursor:pointer}
+
+:where([data-dwp-map]) #cases > .case > h3:has(>.sidebar-event-select) {cursor:pointer}
+:where([data-dwp-map]) #cases > .case > :is(.compact-status-line,.event-dates) {cursor:default}
+
+/* Subtle status tints; readable text and borders carry the state independently of color. */
+:where([data-dwp-map]) .case .compact-status-underway {background:#ffd1c5;color:#653629;border-color:#a76955}
+:where([data-dwp-map]) .case .compact-status-scheduled {background:#ece4f8;color:#4b3765;border-color:#907aa6}
+:where([data-dwp-map]) .case .compact-status-proposed {background:#f7e6e8;color:#663b46;border-color:#a07881}
+:where([data-dwp-map]) .case .compact-status-unconfirmed {background:#edf0f2;color:#3f4b53;border-color:#78878e}
+
+:where([data-dwp-map]) .case > .mongolia-spotlight-in-card {
+  margin-block: .65rem .8rem;
+  padding-inline: calc(.7rem + 3px);
+}
+
+/* One place/year line. Optional scope moves out of sight before identity is shortened. */
+:where([data-dwp-map]) .case.case-collapsed .compact-map-browse-line {
+  align-items:center; column-gap:.38em; row-gap:0; min-width:0; max-width:100%;
+  max-height:1.6em; overflow:hidden; font-size:.82em; line-height:1.55;
+  cursor:default;
+}
+:where([data-dwp-map]) .compact-map-browse-facts {
+  display:inline-flex; align-items:baseline; gap:.35em; min-width:0; max-width:100%; white-space:nowrap;
+}
+:where([data-dwp-map]) .case.case-collapsed .compact-map-browse-line:has(> .compact-status-pill) {
+  flex-wrap:wrap; max-height:none; overflow:visible; row-gap:.2em;
+}
+:where([data-dwp-map]) .compact-map-browse-line > .compact-status-pill {
+  max-inline-size:100%; line-height:1.35; white-space:normal; overflow-wrap:anywhere;
+}
+:where([data-dwp-map]) .compact-map-browse-place {
+  overflow:hidden; text-overflow:ellipsis; min-width:0;
+}
+:where([data-dwp-map]) .compact-map-browse-facts .compact-status-year,
+:where([data-dwp-map]) .compact-map-browse-line .compact-status-pill,
+:where([data-dwp-map]) .compact-map-browse-scope {
+  flex:none;white-space:nowrap;
+}
+:where([data-dwp-map]) #cases .case > h3 > .compact-map-purpose {display:none}
+:where([data-dwp-map]) #cases .case.case-collapsed > h3 > .compact-map-purpose {
+ display:block; appearance:none; background:transparent; border:0; margin:0; padding:0;
+ flex:0 0 100%; min-width:0; text-align:start; color:inherit;
+ font-family:inherit; font-size:.86em; font-weight:400;
+ line-height:1.35; cursor:pointer; overflow-wrap:anywhere;
+}
+:where([data-dwp-map]) .compact-map-purpose:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+
+/* Keep the US suffix and year readable even when a long place has to truncate. */
+:where([data-dwp-map]) .compact-map-browse-place-with-country {display:inline-flex;align-items:baseline}
+:where([data-dwp-map]) .compact-map-browse-detail {min-width:0;overflow:hidden;text-overflow:ellipsis}
+:where([data-dwp-map]) .compact-map-browse-country {flex:none;white-space:pre}
+
+/* Compact the browsing tabs without shrinking type or disclosure targets. */
+:where([data-dwp-map]) #cases > .case.case-collapsed:has(> h3 > .case-toggle) {
+  padding-block:10px 5px;
+}
+:where([data-dwp-map]) .case-panel #cases > .case.case-collapsed:first-child:has(> h3 > .case-toggle) {
+  padding-block-start:7px;
+}
+:where([data-dwp-map]) #cases > .case.case-collapsed > h3:has(> .case-toggle) {
+  row-gap:.24em;
+  margin-block-end:4px;
+}
+
+/* The title and disclosure arrow are the two keyboard stops in a card heading. */
+:where([data-dwp-map]) #cases > .case > h3 .compact-map-browse-line {cursor:pointer}
+:where([data-dwp-map]) #cases .case.case-collapsed > h3 > .compact-map-purpose,
+:where([data-dwp-map]) #cases .case > h3 > .compact-map-purpose[data-paired-purpose] {
+ display:block; flex:0 0 100%; min-width:0; text-align:start;
+ color:var(--dwp-map-ink,#233d33); font-size:.8125rem; font-weight:400;
+ line-height:1.35; cursor:pointer; overflow-wrap:anywhere;
+}
+@media (max-width:600px) {
+  :where([data-dwp-map]) #comparison-tip {left:auto;right:0;transform:none}
+}
+
+
+/* Card headings are disclosure buttons, not links. Retain the focus ring. */
+:where([data-dwp-map]) .case > h3 > .sidebar-event-select[aria-expanded]:hover {
+  text-decoration: none;
+}
+
+
+/* Match the tab's title and disclosure baseline in both reading states. */
+:where([data-dwp-map]) #cases > .case:not(.case-collapsed):has(> h3 > .case-toggle) {
+ padding-block-start:10px;
+}
+:where([data-dwp-map]) .case-panel #cases > .case:not(.case-collapsed):first-child:has(> h3 > .case-toggle) {
+ padding-block-start:7px;
+}
+
+
+/* The final tab needs the same room for its shadow as any other tab. */
+:where([data-dwp-map]) .case-panel > #cases {padding-block-end:9px}
+
+/* Match the expanded title’s text edge; leave compact metadata and later notes alone. */
+:where([data-dwp-map]) #cases > .case:not(.case-collapsed):has(> h3 > .case-toggle) > :is(h3 + .kind, h3 + .kind + .event-dates) {
+ padding-inline-start:13.88px;
+}

@@ -1,0 +1,11 @@
+---
+# Copies the map into the live site when you click "Deploy HEAD Commit" in cPanel > Git Version Control.
+# Supporting files go first, the feed manifest next, and map/index.html last, so visitors never see a half-updated map.
+# Nothing is deleted on the server: older versioned files stay, so an undo is always possible.
+deployment:
+  tasks:
+    - export SITEPATH=$HOME/public_html/website_c28c8a06
+    - /bin/mkdir -p $SITEPATH/map/dwp-feed
+    - /usr/bin/find map -type f ! -name index.html ! -name manifest.json -exec /bin/cp --parents {} $SITEPATH/ \;
+    - /bin/cp map/dwp-feed/manifest.json $SITEPATH/map/dwp-feed/manifest.json
+    - /bin/cp map/index.html $SITEPATH/map/index.html

@@ -1,0 +1,55 @@
+/* Shared article styling based on the Ireland and British Columbia spotlights.
+   Each page retains its own article-specific layout and media. */
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #192925;
+  --deep: #192925;
+  --dim: #435a50;
+  --quiet: #435a50;
+  --line: #d4d8cd;
+  --wash: #e5eee6;
+}
+body { margin: 0; background: #f7f5ef; color: #192925; font: 17px/1.55 system-ui,sans-serif; }
+a { color: #12556a; text-underline-offset: .2em; }
+a:focus-visible,summary:focus-visible { outline: 3px solid #12556a; outline-offset: 4px; }
+body > header,body > header.top {
+  background: transparent; border-bottom: 1px solid #d4d8cd; padding: .9rem 0;
+}
+body > header > :is(nav,.frame),body > header.top > .frame {
+  width: min(calc(100% - 2rem),920px); max-width: none; margin: auto; padding: 0;
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: .4rem 1rem; font-size: .9rem;
+}
+body > main,body > main.frame {
+  width: min(calc(100% - 2rem),920px); max-width: none; margin: auto;
+  padding: 2.6rem 0 3.5rem; background: none; border: 0;
+}
+main > article { padding: 0; }
+main > header { border: 0; padding: 0; }
+main h1,main h2,main h3 { font-family: Georgia,serif; line-height: 1.12; color: #192925; }
+main h1 {
+  font-size: clamp(2rem,5vw,3.1rem); font-weight: 700;
+  max-width: 760px; letter-spacing: -.04em; margin: .45rem 0 1rem;
+  text-wrap: pretty; overflow-wrap: break-word;
+}
+main h2 { font-size: clamp(1.4rem,3vw,1.8rem); letter-spacing: normal; }
+main h3 { font-size: 1.35rem; }
+main :is(.kicker,.flag,.date,.label) {
+  color: #435a50; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+}
+main :is(.kicker,.flag) { margin: 0; }
+main :is(.lede,.dek,.deck) {
+  font-size: 1.18rem; line-height: 1.55; max-width: 700px; margin: 0 0 1.7rem; color: #192925;
+}
+main :is(.body,.ledger,.context,.result,.note,.after,.related,.method,.shift,.sources,.stages,p,ul,ol,dl,figure,footer,.foot) {
+  max-inline-size: min(100%,760px);
+}
+main .body { margin-inline: 0; }
+main :is(.context,.film,.video-callout,.note) { overflow-wrap: anywhere; }
+main :is(.ledger,.context) { background: #e5eee6; border-color: #d4d8cd; }
+main :is(.film,.video-callout) { background: #e7f0ed; border: 1px solid #a7c0b7; border-left: 4px solid #346b63; border-radius: .45rem; }
+main .video-callout { padding: .85rem 1rem; }
+main .context a { color: #12556a; }
+main img { max-width: 100%; }
+@media(max-width:640px) { body > main,body > main.frame {padding-top:1.55rem} }
