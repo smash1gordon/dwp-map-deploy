@@ -287,3 +287,15 @@
 :where([data-dwp-map]) .case .event-story .map-context-trigger {display:inline;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;white-space:nowrap;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.18em;cursor:pointer;vertical-align:baseline}
 :where([data-dwp-map]) .case .event-story .map-context-trigger:is(:hover,[aria-expanded="true"]) {text-decoration-style:solid}
 :where([data-dwp-map]) .case .event-story .map-context-trigger::after {content:"i";content:"i" / "";display:inline-block;box-sizing:border-box;width:1.25em;height:1.25em;margin-left:.3em;border:1.5px solid currentColor;border-radius:50%;font:700 .74em/1.1em Georgia,serif;text-align:center;vertical-align:.1em}
+/* Touch zoom buttons are taller: keep "Surprise me" clear of zoom out. */
+@media(max-width:700px){:where([data-dwp-map]) .ol-touch .map-surprise-control.ol-control{top:5.25rem}}
+:where([data-dwp-map][data-dwp-embedded]) .ol-touch .map-surprise-control.ol-control{top:5.25rem}
+/* The teaser picture inside a closed "Full story" tab. */
+[data-dwp-map] .case details.has-full-story-preview > summary {position:relative;padding-right:calc(100px + 1.2rem)}
+[data-dwp-map] .case details.has-full-story-preview:not([open]) > summary,
+[data-dwp-map] .case details.has-full-story-preview.is-closing > summary {padding-top:1.5rem;padding-bottom:1.5rem}
+[data-dwp-map] .case details.has-full-story-preview.is-closing > summary {transition:padding .5s ease}
+[data-dwp-map] .case .full-story-tab-thumb {position:absolute;top:50%;right:.35rem;width:100px;height:56px;transform:translateY(-50%);overflow:hidden;border-radius:4px;background:#244452}
+[data-dwp-map] .case .full-story-tab-thumb img {display:block;width:100%;height:100%;object-fit:cover}
+[data-dwp-map] .case details[open] > summary > .full-story-tab-thumb {display:none}
+[data-dwp-map] .case .full-story-tab-thumb.has-film::after {content:"";position:absolute;left:50%;top:50%;width:26px;height:20px;transform:translate(-50%,-50%);border-radius:4px;background:#13242de8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M10 5.5v9l7.5-4.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat}
