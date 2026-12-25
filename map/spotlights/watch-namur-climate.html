@@ -32,7 +32,7 @@ li button:hover{background:#e5eee6}li button[aria-current]{border-left-color:#19
 <div id="stage"><div id="film" class=""><iframe id="player" title="“We have to act without waiting” (film in French)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div id="cap"><p id="who"></p><p id="line">Press play. The English appears here.</p></div></div>
 <div class="bar"><span>Film: City of Namur · 1 minute, in French</span><button type="button" id="big" hidden>Fill the screen</button></div>
-<p id="fail" hidden>The film won’t play here. <a href="https://www.youtube.com/watch?v=b72rZagbxo8" target="_blank" rel="noopener">Watch it on YouTube ↗</a> and follow the English below.</p>
+<p id="fail" hidden>Trouble with the film? <a href="https://www.youtube.com/watch?v=b72rZagbxo8" target="_blank" rel="noopener">Watch it on YouTube ↗</a> and follow the English on this page.</p>
 <p class="note">The English is our own translation, not the filmmakers’. <a id="yt" href="https://www.youtube.com/watch?v=b72rZagbxo8" target="_blank" rel="noopener">See the original on YouTube ↗</a></p>
 <h2>Read it in English</h2><div class="bar"><span>Choose a line to jump to that moment.</span><button type="button" id="orig" aria-pressed="false">Show the French too</button></div>
 <ol id="lines"><li><button type="button" data-i="0"><span class="t">0:02</span><span class="x"><b>Narrator</b> <span class="en">The world is changing, and so is the climate. Climate disruption is real, and everyone feels it.</span><span class="orig" lang="fr">Le monde change, le climat aussi. Le dérèglement climatique est une réalité et tout le monde en ressent les effets.</span></span></button></li><li><button type="button" data-i="1"><span class="t">0:11</span><span class="x"><b>Narrator</b> <span class="en">The city studied how exposed Namur is, and where most of its greenhouse gases come from.</span><span class="orig" lang="fr">La sensibilité du territoire namurois face au changement climatique a été analysée, ainsi que les principales sources d’émission de gaz à effet de serre.</span></span></button></li><li><button type="button" data-i="2"><span class="t">0:19</span><span class="x"><b>Narrator</b> <span class="en">We have to act without waiting.</span><span class="orig" lang="fr">Il faut agir sans attendre.</span></span></button></li><li><button type="button" data-i="3"><span class="t">0:23</span><span class="x"><b>Narrator</b> <span class="en">The city’s new climate plan has nearly 140 actions, to cut emissions and prepare Namur.</span><span class="orig" lang="fr">Le nouveau plan climat de la ville rassemble près de 140 actions pour limiter les émissions et adapter notre territoire.</span></span></button></li><li><button type="button" data-i="4"><span class="t">0:33</span><span class="x"><b>Narrator</b> <span class="en">In Namur we pull together, we adapt and we move ahead, with an ambitious climate plan.</span><span class="orig" lang="fr">À Namur, on se mobilise, on s’adapte et on avance, avec un plan climat ambitieux.</span></span></button></li><li><button type="button" data-i="5"><span class="t">0:38</span><span class="x"><b>Narrator</b> <span class="en">We won’t let climate change overtake us. We choose to speed up.</span><span class="orig" lang="fr">Pas question de se laisser dépasser par le changement climatique. On choisit d’accélérer le mouvement.</span></span></button></li><li><button type="button" data-i="6"><span class="t">0:44</span><span class="x"><b>Narrator</b> <span class="en">And you, are you ready to do something for the climate?</span><span class="orig" lang="fr">Et vous, prêt à vous engager pour le climat ?</span></span></button></li><li><button type="button" data-i="7"><span class="t">0:49</span><span class="x"><b>Narrator</b> <span class="en">Together, let’s bring down our CO2 emissions.</span><span class="orig" lang="fr">Ensemble, faisons baisser nos émissions de CO2.</span></span></button></li><li><button type="button" data-i="8"><span class="t">0:53</span><span class="x"><b>Narrator</b> <span class="en">Go to namur.be/planclimat to find out more.</span><span class="orig" lang="fr">Rendez-vous vite sur namur.be/planclimat pour en découvrir plus.</span></span></button></li></ol></main>
@@ -73,11 +73,18 @@ function place(t){ // the YouTube link, and the link under the film on a card, o
 }
 $('yt').onclick=$('yt').onauxclick=function(e){if(ready&&e.button!==2)p.pauseVideo()};
 function tick(at){var t=p.getCurrentTime(),k=-1;if(p.getPlayerState()!==2&&guard(t,touched)){p.seekTo(start,true);t=start}if(typeof at==='number')t=at;for(var i=0;i<cues.length;i++)if(t>=cues[i][0]&&t<cues[i][1])k=i;show(k);place(t)}
+/* A film starts by itself only on a card, where the viewer has just clicked. On this page, opened from a link, browsers block that
+   and leave the player black, so it waits for a click. If a start is blocked on a card too, put the picture and play button back. */
+var started=false;
+function stuck(yes){$('fail').hidden=!yes;if(!started)$('line').textContent=yes?'If the film isn’t working, use the link just below.':'Press play. The English appears here.'}
+function settle(){var st=p.getPlayerState();if(!started&&!touched&&st!==1&&st!==3)p.cueVideoById({videoId:'b72rZagbxo8',startSeconds:start})}
+function clicked(){touched=true;setTimeout(function(){if(!started)stuck(true)},8000)}
 window.onYouTubeIframeAPIReady=function(){p=new YT.Player('player',{events:{
- onReady:function(){ready=true;place(start);if(/^#play/.test(location.hash)){p.seekTo(start,true);p.playVideo()}},
- onStateChange:function(e){if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(function(){tick()},100);if(e.data===1||e.data===2)tick()},
- onError:function(){$('fail').hidden=false}}})};
-var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){$('fail').hidden=false};document.head.appendChild(s);
+ onReady:function(){ready=true;stuck(false);place(start);if(inbox){p.seekTo(start,true);p.playVideo();setTimeout(settle,2500)}},
+ onStateChange:function(e){if(e.data===1){started=true;stuck(false)}if(e.data===1)try{p.unloadModule('captions')}catch(x){}/* hide YouTube's own captions; ours are below */clearInterval(timer);if(e.data===1||e.data===3)timer=setInterval(function(){tick()},100);if(e.data===1||e.data===2)tick()},
+ onError:function(){stuck(true)}}})};
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){stuck(true)};document.head.appendChild(s);
+setTimeout(function(){if(!ready)stuck(true)},10000);
 $('lines').onclick=function(e){var b=e.target.closest('button');if(!b||!ready)return;guard=function(){return false};show(+b.dataset.i);p.seekTo(cues[b.dataset.i][0]+.05,true);p.playVideo();stage.scrollIntoView({block:'nearest'})};
 function press(k,again){
  if(!ready||again&&(k==='play'||k==='mute'))return;
@@ -94,7 +101,7 @@ document.addEventListener('keydown',function(e){
 });
 $('orig').onclick=function(){var on=$('lines').classList.toggle('both');this.setAttribute('aria-pressed',on);this.textContent=(on?'Hide':'Show')+' the French'+(on?'':' too')};
 if(inbox&&window.ResizeObserver)new ResizeObserver(function(){parent.postMessage({dwpFilmHeight:document.querySelector('main').offsetHeight},location.origin)}).observe(document.querySelector('main'));
-window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===frame)touched=true})});
+window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===frame&&!touched)clicked()})});
 window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='dwp-pause'&&ready)p.pauseVideo();if(e.origin===location.origin&&e.data&&e.data.dwpFilmKey)press(e.data.dwpFilmKey)});
 if(stage.requestFullscreen&&document.fullscreenEnabled){$('big').hidden=false;stage.tabIndex=-1;stage.style.outline='0';$('big').onclick=function(){stage.requestFullscreen();stage.focus()}}
 })();
