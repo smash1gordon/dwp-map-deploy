@@ -211,7 +211,7 @@ export async function mountDwpMap(root, options = {}, {standalone = false} = {})
       when.value = initial;
       when.closest('.map-filter-control')?.setAttribute('data-default', initial);
     }
-    const {mountRuntime} = await import('./dwp-map-runtime-compact-r157.js');
+    const {mountRuntime} = await import('./dwp-map-runtime-compact-r158.js');
     const {mountLayout} = await import('./dwp-history-layout-r76.js');
     mountRuntime(root,{
       embed, standaloneShareBase:standalone?share?.href:null,
@@ -223,6 +223,7 @@ export async function mountDwpMap(root, options = {}, {standalone = false} = {})
       filterChips:config.filterChips===true,
       listHeading:typeof config.listHeading==='string'?config.listHeading:null,
       placeOutlinesURL:optionalURL(config.placeOutlinesURL,document.baseURI)?.href||null,
+      countryOutlinesURL:optionalURL(config.countryOutlinesURL,document.baseURI)?.href||null,
       whenAll:!!config.whenAll, defaultWhen:config.defaultWhen,
       selectedOutline:Number(config.selectedOutline)>0?Number(config.selectedOutline):1,
       snapshot:{records:records.parts,context:boundaries.context,features:boundaries.parts},
