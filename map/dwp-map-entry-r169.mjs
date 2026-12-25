@@ -1,4 +1,4 @@
-import {mountDwpMap} from './dwp-renderer-compact-r1/dwp-map-embed-compact-r165.mjs';
+import {mountDwpMap} from './dwp-renderer-compact-r1/dwp-map-embed-compact-r169.mjs';
 
 const chapter = '/democracy-without-politicians/chapter-01.html';
 const from = new URLSearchParams(location.search).get('from');
