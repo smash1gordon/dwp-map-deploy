@@ -6,10 +6,10 @@
      location.pathname !== '/map/' || navigator.globalPrivacyControl === true ||
      navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
- const eventNames = Object.freeze({card:'Map card opened', dot:'Map dot selected', source:'Map source opened'});
+ const eventNames = Object.freeze({card:'Map card opened', dot:'Map dot selected', source:'Map source opened', story:'Full story opened', film:'Film played', spotlight:'Spotlight opened'});
  const allowed = new Set([...Object.keys(eventNames),'cluster','event','place','search','filter']);
  const seen = new WeakSet(), pending = [];
- const MAX_ACTIONS_PER_LOAD = 20;
+ const MAX_ACTIONS_PER_LOAD = 40;
  let explored = false, actionCount = 0, ready = false, failed = false;
  function flush(){
    if(!ready || failed) return;
@@ -26,6 +26,11 @@
      const meta = {};
      // This is the public case identifier, not a viewer identifier.
      if(typeof info?.caseId==='string' && /^[a-z0-9][a-z0-9_-]{0,100}$/i.test(info.caseId)) meta.case_id=info.caseId;
+     // The same case in plain words: public card title, place and year. (The service allows 2,000 characters.)
+     const plain=v=>typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,200):'';
+     if(meta.case_id && plain(info.caseName)) meta.case_name=plain(info.caseName);
+     if(key==='spotlight' && plain(info?.page)) meta.page=plain(info.page);
+     if(key==='dot' && plain(info?.place)) meta.place=plain(info.place);
      if(key==='card' && ['tab','arrow'].includes(info?.control)) meta.control=info.control;
      if(key==='dot') meta.marker=info?.count>1?'cluster':info?.count===1?'single case':'place';
      pending.push([eventNames[key],{meta}]);

@@ -50,3 +50,15 @@
  .dwp-map-standalone:not([data-dwp-embedded]) .dwp-title-row>h1{font-size:min(2.22vw,2.5rem)}
  .dwp-map-standalone:not([data-dwp-embedded]) .dwp-title-row>.map-subtitle{font-size:min(1.18vw,1.25rem)}
 }
+
+/* "(sortition)" shares the line when it fits. When it doesn't, it drops onto a zero-height line that is clipped, so it never stands alone. */
+.map-subtitle{text-wrap:balance}
+@media(min-width:701px){
+ .dwp-map-standalone:not([data-dwp-embedded]) .dwp-title-row>.map-subtitle{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:.28em;overflow:hidden}
+ .map-subtitle>span{text-wrap:balance}
+ .map-subtitle>.map-subtitle-term{height:0;white-space:nowrap}
+}
+/* Impact and Other match When, Where and Why. The room kept for their on/off switch is unchanged. */
+[data-dwp-map] .toolbar :is(#power-menu,#comparison-menu)>summary{font-size:1rem;border-color:#9eafa3;border-radius:3px;padding-inline-start:12px}
+[data-dwp-map] #power-control:not([data-active]) #power-menu>summary::after,[data-dwp-map] #comparison-menu:not([data-active])>summary::after{inset-inline-end:11px}
+[data-dwp-map] :is(#power-menu,#comparison-menu):not([open])>summary::after{box-sizing:content-box;width:6px;height:6px;top:45%;margin:0}
