@@ -211,7 +211,7 @@ export async function mountDwpMap(root, options = {}, {standalone = false} = {})
       when.value = initial;
       when.closest('.map-filter-control')?.setAttribute('data-default', initial);
     }
-    const {mountRuntime} = await import('./dwp-map-runtime-compact-r178.js');
+    const {mountRuntime} = await import('./dwp-map-runtime-compact-r180.js');
     const {mountLayout} = await import('./dwp-history-layout-r76.js');
     mountRuntime(root,{
       embed, standaloneShareBase:standalone?share?.href:null,
