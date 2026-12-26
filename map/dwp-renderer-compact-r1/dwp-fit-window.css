@@ -142,3 +142,12 @@
 /* Too narrow for all three beside Undo: they move together to a second row, as they already did up to 1020 px. */
 @media(min-width:1021px) and (max-width:1090px){[data-dwp-map] .map-surprise-control.ol-control{top:3.9rem;left:.55rem;max-width:calc(100% - 1.1rem)}}
 @media(max-width:700px){[data-dwp-map] .toolbar .map-button-icon{width:26px;height:26px}}
+/* Fast taps on a control must not zoom the page on phones (double-tap zoom). Pinch zoom still works. The bars are listed too, so a tap in the gap beside a button is covered. */
+button,select,summary,input,label,[role="button"],.toolbar,.map-under-actions,.count-pills,.map-history-tools,#map-history-controls{touch-action:manipulation}
+/* r181: play icon and die drawn smaller, so they look as heavy as the star. On phones the space around them stays, so the words line up. */
+[data-dwp-map] #film-pins-switch .map-button-icon{width:18px;height:18px}
+[data-dwp-map] #map-surprise .map-button-icon{width:20px;height:20px}
+@media(max-width:700px){
+[data-dwp-map] .toolbar :is(#film-pins-switch,#map-surprise) .map-button-icon{box-sizing:border-box;width:26px;height:26px;padding:1.3px}
+[data-dwp-map] .toolbar #film-pins-switch .map-button-icon{padding:2.4px}
+}
